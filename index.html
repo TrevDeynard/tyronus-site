@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tyronus — Field Report & Voice 2 TXT Apps</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="https://use.typekit.net/placeholder.css"/>
+<style>
+  @font-face {
+    font-family: 'Bookmania';
+    src: local('Bookmania'), local('Bookmania-Regular');
+    font-weight: normal;
+  }
+</style>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #060e1a;
+    --blue: #0d2240;
+    --accent: #3b82f6;
+    --gold: #c9a84c;
+    --light: #e2e8f0;
+    --white: #ffffff;
+    --card: #0d1e33;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--navy); color: var(--white); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 48px;
+    background: rgba(6,14,26,0.95);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; }
+  .nav-logo video { height: 40px; width: 40px; object-fit: contain; border-radius: 6px; }
+  .nav-logo-text { font-size: 1.3rem; font-weight: 900; letter-spacing: 2px; color: var(--white); text-decoration: none; }
+  .nav-logo-text span { color: var(--gold); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: #94a3b8; text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--gold), #e8c96a);
+    color: #0d1b2a; padding: 10px 24px; border-radius: 8px; font-weight: 800;
+    font-size: 0.88rem; text-decoration: none; transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.88; }
+
+  /* HERO */
+  .hero {
+    min-height: auto;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 100px 40px 60px;
+    background: radial-gradient(circle at 50% 50%, rgba(201,168,76,0.05) 0%, transparent 70%), var(--navy);
+    text-align: center;
+  }
+  .hero-logo-wrap {
+    margin-bottom: 24px;
+  }
+  .hero-logo-wrap video {
+    height: 80px; width: 80px; object-fit: contain;
+    filter: drop-shadow(0 0 30px rgba(201,168,76,0.4));
+    display: block;
+  }
+  .hero-logo-fallback {
+    font-size: 2rem; font-weight: 900; letter-spacing: 2px;
+    color: var(--white);
+    filter: drop-shadow(0 0 20px rgba(201,168,76,0.5));
+  }
+  .hero-logo-fallback span { color: var(--gold); }
+  .hero h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 900; line-height: 1.1; margin-bottom: 24px; }
+  .hero h1 span { color: var(--gold); }
+  .hero p { font-size: 1.1rem; color: #94a3b8; max-width: 600px; margin-bottom: 40px; line-height: 1.7; }
+
+  /* APPS SECTION */
+  .apps-grid { max-width: 1100px; margin: 0 auto; padding: 80px 40px; }
+  .app-card {
+    display: flex; align-items: center; gap: 60px;
+    background: var(--card); border-radius: 24px; padding: 50px; margin-bottom: 40px;
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+  .app-card.reverse { flex-direction: row-reverse; }
+  .app-card-img { flex: 0 0 220px; position: relative; display: flex; justify-content: center; }
+  .app-card-img img { width: 100%; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.5); display: block; }
+  .app-card-img .img-crop {
+    width: 200px; height: 400px;
+    overflow: hidden; border-radius: 32px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .app-card-img .img-crop img {
+    width: 250%; height: auto;
+    object-fit: contain;
+    border-radius: 0; box-shadow: none;
+  }
+  .app-card-img .img-crop.voice-crop img {
+    width: 320%;
+    margin-top: 10px;
+  }
+  .app-card-text { flex: 1; text-align: left; }
+  .app-badge { display: inline-block; padding: 4px 12px; border-radius: 6px; background: rgba(201,168,76,0.15); color: var(--gold); font-size: 0.75rem; font-weight: 800; margin-bottom: 16px; letter-spacing: 1px; text-transform: uppercase; }
+  .app-card-text h2 { font-size: 2.2rem; font-weight: 900; margin-bottom: 16px; }
+  .app-card-text p { color: #94a3b8; line-height: 1.7; margin-bottom: 24px; }
+
+  /* STORE BUTTONS */
+  .store-group { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-store {
+    display: flex; align-items: center; gap: 10px;
+    background: #000; color: #fff; padding: 8px 20px; border-radius: 8px;
+    text-decoration: none; border: 1px solid #333; transition: transform 0.2s;
+  }
+  .btn-store:hover { transform: translateY(-2px); border-color: var(--gold); }
+  .btn-store.disabled { opacity: 0.6; cursor: default; }
+  .btn-store.disabled:hover { transform: none; }
+  .btn-store i { font-size: 1.5rem; }
+  .store-text small { display: block; font-size: 0.65rem; color: #888; }
+  .store-text strong { display: block; font-size: 0.9rem; }
+  .coming-soon { font-size: 0.7rem; color: var(--gold); font-weight: 700; margin-top: 4px; display: block; }
+
+  /* MARKETING GALLERY */
+  .gallery { padding: 40px; background: #080f1c; display: flex; flex-direction: column; align-items: center; gap: 40px; }
+  .gallery-item { width: 100%; max-width: 900px; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+  .gallery-item img { width: 100%; display: block; }
+
+  /* FOOTER */
+  footer { padding: 24px 40px; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); }
+  .footer-logo { font-size: 1.5rem; font-weight: 900; margin-bottom: 8px; }
+  .footer-logo span { color: var(--gold); }
+  .copy { color: #475569; font-size: 0.85rem; }
+
+  @media (max-width: 768px) {
+    .app-card, .app-card.reverse { flex-direction: column; padding: 30px; text-align: center; }
+    .app-card-text { text-align: center; }
+    .store-group { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo-text" aria-label="Tyronus home" style="text-decoration:none;letter-spacing:0;">TYRO<span style="color:var(--gold);">NUS</span></a>
+  <ul class="nav-links">
+    <li><a href="#apps">Apps</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+  </ul>
+  <a href="#apps" class="nav-cta">Get Started</a>
+</nav>
+
+<section class="hero">
+  <h1>Precision Engineering<br/><span>For The Mobile Professional</span></h1>
+  <p>Tyronus delivers high-performance utility apps built for efficiency, documentation, and crystal-clear communication. Speak, capture, and report with confidence.</p>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="gallery-item">
+    <img src="https://cdn.abacus.ai/images/1b92d0b1-8390-4f68-ba19-e4982d327d1a.png" alt="Field Report App Banner" />
+  </div>
+  <div class="gallery-item">
+    <img src="https://cdn.abacus.ai/images/9a578b57-6df4-42e4-a606-af44142956a8.png" alt="Voice 2 TXT Memo features" />
+  </div>
+</section>
+
+<section class="apps-grid" id="apps">
+  <!-- APPS LOGIC -->
+  <div class="app-card">
+    <div class="app-card-img">
+      <img src="https://cdn.abacus.ai/images/4f91e740-0a1e-4fc7-9f7f-3b987a0c36e5.png" alt="Field Report Screen" />
+    </div>
+    <div class="app-card-text">
+      <div class="app-badge">Official App</div>
+      <h2 style="font-family: 'Bookmania', 'Book Antiqua', Palatino, 'Palatino Linotype', Georgia, serif; color: #4da8ff;">Field Report</h2>
+      <p>The ultimate tool for field technicians. Capture on-site photos, add voice-transcribed notes, and instantly email professional PDF reports back to the office. Data stays private on your device.</p>
+      <div class="store-group">
+        <a href="#" class="btn-store"><i class="fab fa-apple"></i><div class="store-text"><small>Download on the</small><strong>App Store</strong></div></a>
+        <div style="text-align:center">
+          <a href="#" class="btn-store disabled"><i class="fab fa-google-play"></i><div class="store-text"><small>Get it on</small><strong>Google Play</strong></div></a>
+          <span class="coming-soon">COMING SOON</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-card reverse">
+    <div class="app-card-img">
+      <img src="https://cdn.abacus.ai/images/1a8e2c11-52d8-45e1-a5f1-15293939c849.png" alt="Voice 2 TXT Screen" />
+    </div>
+    <div class="app-card-text">
+      <div class="app-badge">Utility</div>
+      <h2>Voice 2 TXT Memo</h2>
+      <p>A lightning-fast transcription engine. Perfect for memos, stories, and meetings. Support for global languages ensures your thoughts are captured accurately, no matter the tongue.</p>
+      <div class="store-group">
+        <a href="#" class="btn-store"><i class="fab fa-apple"></i><div class="store-text"><small>Download on the</small><strong>App Store</strong></div></a>
+        <div style="text-align:center">
+          <a href="#" class="btn-store disabled"><i class="fab fa-google-play"></i><div class="store-text"><small>Get it on</small><strong>Google Play</strong></div></a>
+          <span class="coming-soon">COMING SOON</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">TYRO<span>NUS</span></div>
+  <p class="copy">© 2026 Tyronus Professional Applications. All rights reserved.</p>
+  <p class="copy" style="margin-top:6px;text-align:center;"><a href="mailto:tyronus@proton.me" style="color:#475569;text-decoration:none;">tyronus@proton.me</a></p>
+</footer>
+
+</body>
+</html>
